@@ -53,7 +53,7 @@ body.quiz main{position:relative;margin-top:40vh}
 <div id="bg"></div>
 <main id="app" aria-live="polite"></main>
 <div id="credit">Made by: Zero Rizz, High BONER Dipenshu</div>
-<footer>Cheating is prohibited. Asking your cousin is also fucking pervert.</footer>
+<footer>is mein bhi cheating?. Asking your cousin is also fucking pervert.</footer>
 <script>
 const app = document.getElementById('app');
 const questions = [
@@ -78,11 +78,25 @@ clip.loop = true;
 clip.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;background:#000;object-fit:contain';
 let n = 0, player = '';
 
+// To collect names, paste your Google Form details between the quotes
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSduF8Uup79GqWuGepn7H6VBDkds7WytKaITb_SZcS97nv7coQ/formResponse';   // https://docs.google.com/forms/d/e/XXXX/formResponse
+const NAME_FIELD = 'entry.60889036'; // entry.123456789
+
+function saveName(name){
+  if (!FORM_URL || !NAME_FIELD) return;
+  fetch(FORM_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams({[NAME_FIELD]: name})}).catch(() => {});
+}
+
 function start(){
   document.body.className = 'start';
-  app.innerHTML = '<h1>Indian Ball Knowledge Test</h1><p>Attention, citizen. Your reels history has been reviewed and we have concerns. Prove your meme knowledge or surrender your phone.</p><p>10 questions. Compulsory for all citizens who say “bro I know every meme”. Negative marking on your self-respect.</p><input id="name" placeholder="Name (as printed on your meme certificate)" aria-label="Your name"><button class="go" id="begin">I am mentally prepared</button>';
+  app.innerHTML = '<h1>Indian Ball Knowledge Test</h1><p>kyu be madharchod. bhot reel dekhta hai na???. pura din khali i know ball i know ball dekhte hai kitna janta hai.</p><p>10 questions. Compulsory for all citizens who say “bro I know every meme”. Negative marking on your self-respect.</p><input id="name" placeholder="Name (as printed on your meme certificate)" aria-label="Your name"><p id="warn" role="alert" style="color:#c8232b;font-weight:700;margin:8px 0 0"></p>' + (FORM_URL ? '<p><small>Your name will be shared with the quiz maker.</small></p>' : '') + '<button class="go" id="begin">I am mentally prepared</button>';
   document.getElementById('begin').onclick = () => {
     player = document.getElementById('name').value.trim();
+    if (!player) {
+      document.getElementById('warn').textContent = 'Jyada hoshiyar banega re bsdk??. naam likh chup chap';
+      return;
+    }
+    saveName(player);
     ask();
   };
 }
